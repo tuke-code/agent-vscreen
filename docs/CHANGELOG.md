@@ -2,6 +2,11 @@
 
 Full release history follows newest first. See also [GitHub Releases](https://github.com/kilolonion/agent-vscreen/releases) and [中文版本记录](CHANGELOG.zh-CN.md).
 
+## 2.0.4-beta9 (versionCode 95)
+
+- **Remote access follows the service in On demand** (#126): built-in Tailscale and public access are online while the service runs; public access no longer keeps an On demand service running. Opening the access, remote or public pages wakes the service so checks and pairing work; stopping the service no longer turns public access off; the public page shows when it is online and can switch to Always running or a schedule.
+- **The local port stays up while On demand sleeps** (#135): the privileged helper now has a `SLEEP` call (protocol 25) that releases all screens, gives back frozen apps and restores muted sound but keeps the process and Gate, so local MCP and HTTP clients wake the app instead of being refused. An older helper that does not know the call is ended as before.
+
 ## 2.0.4-beta8 (versionCode 94)
 
 - **Muting is checked against what is heard** (#133): muting sets a system switch, and a track that is already playing may only follow it when the app plays again. The players in `dumpsys audio` are now read back: App sound lists what is heard now, marks an app that is muted but still playing (pause and play again in the app), and lists sound from another package such as a game runtime with its own uid, which can be muted there; manual mute and `sound mute` say when the playing track was not stopped; `sound list` adds `heard`.
